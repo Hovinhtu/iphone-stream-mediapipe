@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.21.0/dist/tf-backend-webgl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+  <script src="./hands/hands.js"></script>
+
+≈
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    button { margin-right: 6px }
+    select { margin-left: 10px }
+    .hidden { display: none }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div style="padding:10px;background:#222;color:#ddd;text-align:center">
+
+  <span style="margin-right:10px;color:#9f9">Mode:</span>
+  <button onclick="setMode('instructor')" id="btnInstructor">Instructor</button>
+  <button onclick="setMode('student')" id="btnStudent">Student</button>
+
+  <button onclick="checkStudent()" id="btnCheck"
+          class="hidden"
+          style="margin-left:20px;color:#ff0">
+    ✔ Check Student
+  </button>
+
+  <!-- ZONE -->
+  <button onclick="toggleZoneMode()" id="btnZone" style="margin-left:25px;color:#f0f">
+    ☐ Zone Mode
+  </button>
+
+  <input id="zoneInput" placeholder="Tên vùng…" style="width:140px;margin-left:6px" />
+  <button id="btnNameZone" onclick="nameCurrentZone()" style="color:#0ff">✎ Name Zone</button>
+  <button id="btnSaveZones" onclick="saveZones()" style="color:#6f6">💾 Save Zones</button>
+
+  <!-- CASE -->
+  <select id="caseSelect" onchange="onSelectCase()">
+    <option value="">-- chọn CASE --</option>
+  </select>
+
+  <!-- SHAPE -->
+  <button id="btnShapeTraining" onclick="startShapeTraining()" style="margin-left:25px;color:#ffa500">
+    🎯 Training Sample
+  </button>
+
+  <span id="shapePanel" class="hidden" style="margin-left:10px;">
+    <input id="shapeName" placeholder="Tên chuyển động…" style="width:160px;margin-right:6px" />
+    <button onclick="finishShapeTraining()" style="color:#0f0">✔ Done</button>
+  </span>
+
+</div>
+
+<!-- ================= CANVAS AREA ================= -->
+<div style="flex:1;display:flex;position:relative;">
+  <canvas id="view" style="flex:1;cursor:crosshair"></canvas>
+
+   <!-- PREVIEW BLOCK -->
+  <div style="position:absolute;top:10px;right:10px;display:flex;gap:10px;">
+    <div>
+      <div style="color:#9f9;font:12px monospace;text-align:center;margin-bottom:2px;">Instructor</div>
+      <canvas id="shapePreviewInstructor" width="220" height="220"
+              style="background:#000;border:1px solid #666;"></canvas>
+    </div>
+
+    <div>
+      <div style="color:#ffb347;font:12px monospace;text-align:center;margin-bottom:2px;">Student</div>
+      <canvas id="shapePreviewStudent" width="220" height="220"
+              style="background:#000;border:1px solid #666;"></canvas>
+    </div>
+  </div>
+
+  <div id="scoreBox"
+       style="position:absolute;bottom:10px;right:10px;color:#fff;
+              background:#0009;padding:10px;border:1px solid #777;font-family:monospace">
+    Score: —
+    <br/>
+    Sai số: —
+  </div>
+</div>
+<!-- ================= SCRIPTS ================= -->
+<script src="./js/hands.js"></script>
+<script src="./js/shape.js"></script>
+<script src="./js/zones.js"></script>
+<script src="./js/stream.js"></script>
+<script src="./js/match.js"></script>
+<script src="./js/preview.js"></script>
+<script src="./js/mode.js"></script>
+</body>
+</html>
